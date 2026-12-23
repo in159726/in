@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网站策划与设计说明 · 白山黑水东北特产网</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .doc-bar {
+    background: var(--ink);
+    color: rgba(238,243,241,.72);
+    padding: 16px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+  }
+  .doc-bar a { color: var(--gold); }
+  .doc {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 56px 28px 90px;
+  }
+  .doc-title {
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--ink);
+    letter-spacing: 2px;
+  }
+  .doc-meta { margin-top: 12px; color: var(--text-3); font-size: 13px; }
+  .doc h2 {
+    font-family: var(--font-serif);
+    font-size: 23px;
+    color: var(--ink);
+    margin: 52px 0 14px;
+    padding-left: 14px;
+    border-left: 4px solid var(--red);
+    letter-spacing: 1px;
+  }
+  .doc h3 {
+    font-size: 16px;
+    color: var(--ink);
+    margin: 26px 0 8px;
+  }
+  .doc p { font-size: 14.5px; color: var(--text-2); margin-bottom: 12px; }
+  .doc ul, .doc ol { margin: 0 0 14px; padding-left: 22px; font-size: 14.5px; color: var(--text-2); }
+  .doc li { margin-bottom: 7px; }
+  .doc table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 14px 0 20px; background: #fff; }
+  .doc th, .doc td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  .doc th { background: rgba(14,27,33,.04); font-weight: 600; color: var(--ink); }
+  .doc code {
+    background: rgba(47,107,79,.09);
+    color: #23624a;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12.5px;
+  }
+  .doc pre {
+    background: var(--ink);
+    color: #d7e4df;
+    padding: 18px 20px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.7;
+    margin: 14px 0 20px;
+  }
+  .doc pre code { background: none; color: inherit; padding: 0; }
+  .flow { display: grid; gap: 10px; margin: 18px 0 22px; }
+  .flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .flow-box {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .flow-box b { color: var(--red); font-weight: 600; }
+  .flow-arrow { color: var(--text-3); font-size: 13px; }
+  .callout {
+    background: rgba(194,160,90,.11);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    font-size: 13.5px;
+    color: var(--text-2);
+    margin: 16px 0 22px;
+  }
+  @media print {
+    .doc-bar { display: none; }
+    .doc { padding: 0; }
+    .doc h2 { page-break-after: avoid; }
+    .doc table, .doc pre { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="doc-bar">
+  <span>《综合创新实践（网站方向）》课程项目 · 策划文档</span>
+  <span><a href="index.html">← 返回网站首页</a></span>
+</div>
+
+<main class="doc">
+  <h1 class="doc-title">白山黑水 · 东北特产网<br>网站策划与设计说明</h1>
+  <p class="doc-meta">选题：白山黑水特产网站建设与运营 ｜ 方向：网站（静态站点 + 前端数据统计） ｜ 覆盖：黑龙江 / 吉林 / 辽宁三省 27 种特产</p>
+
+  <h2>一、选题思路：为什么是“东北特产 + 地图”</h2>
+  <p>东北特产是一个“认知度高、辨识度低”的品类：几乎所有人都知道五常大米、长白山人参，但很少有人说得清五常、舒兰、盘锦三地的大米差在哪，也分不清园参、林下参、山参的价格为什么能差十倍。这个信息差，就是本网站的内容切入点。</p>
+  <p>因此本站不做“什么都卖”的网上超市，而做<strong>以省份为入口的产地说明书</strong>：首页放一张可点击的东三省地图，点黑龙江就进黑龙江页，点吉林就进吉林页。用户从“地理”进入内容，比从“商品分类”进入更符合特产这种强产地属性的品类。</p>
+
+  <h3>1.1 与常见课程作业的差异化</h3>
+  <ul>
+    <li><strong>结构差异：</strong>不用“首页—商品列表—购物车”的商城模板，改用“地图—省份—单品”的三级导览结构，视觉记忆点更强。</li>
+    <li><strong>内容差异：</strong>每个特产写清“产区 + 品种/工艺 + 一条可落地的吃法”，而不是复制商品详情页的形容词。</li>
+    <li><strong>技术差异：</strong>不接数据库，用 <code>localStorage</code> 完成点击量统计，既能演示“数据分析”这一运营环节，又能保证在任意电脑上双击即开、便于答辩演示。</li>
+  </ul>
+
+  <h2>二、市场分析</h2>
+  <h3>2.1 行业分析</h3>
+  <ul>
+    <li><strong>市场容量：</strong>东北三省地理标志农产品数量在全国居前列，大米、人参、木耳、海参、河蟹等品类在电商平台的年销售规模持续增长，产地直发与礼盒装是主要增量。</li>
+    <li><strong>需求特征：</strong>消费者从“买得到”转向“买得对”。搜索行为集中在“怎么挑”“哪个产区好”“真假辨别”这类决策型长尾词。</li>
+    <li><strong>季节性：</strong>明显。秋季新米、河蟹（九雌十雄）、冬季冬捕与年货礼盒构成三个流量高峰，适合做专题运营。</li>
+  </ul>
+
+  <h3>2.2 竞争者分析</h3>
+  <table>
+    <tr><th>类型</th><th>代表</th><th>优势</th><th>可借鉴 / 可切入</th></tr>
+    <tr><td>综合电商</td><td>淘宝、京东、拼多多</td><td>流量大、交易闭环完整</td><td>商品详情结构标准化；但产地信息碎片化，难以横向比较</td></tr>
+    <tr><td>内容社区</td><td>小红书、抖音</td><td>种草效率高、图集传播强</td><td>用“图集 + 一句结论”表达；但内容不系统、难检索</td></tr>
+    <tr><td>产地政府/协会站</td><td>各地地理标志平台</td><td>权威、有认证信息</td><td>可信度高；但设计陈旧、移动端体验差</td></tr>
+    <tr><td>同类校园项目</td><td>课程作业站点</td><td>—</td><td>多为商城模板，缺少清晰的信息架构与运营数据</td></tr>
+  </table>
+  <p>结论：以“结构化产地信息 + 地图导览 + 可量化的点击数据”作为差异点，避开与大平台在交易环节的正面竞争。</p>
+
+  <h2>三、网站定位</h2>
+  <h3>3.1 用户定位</h3>
+  <ul>
+    <li><strong>核心用户：</strong>25～40 岁、有线上购买习惯、关注食材品质的城市家庭消费者。</li>
+    <li><strong>次要用户：</strong>来东北旅游、需要买伴手礼的游客；做选品的学生与小微商家。</li>
+    <li><strong>使用场景：</strong>买前查产地、送礼前挑品类、节前囤年货。</li>
+  </ul>
+  <h3>3.2 功能定位</h3>
+  <p>课程阶段定位为 B2C 信息型站点（展示 + 导购 + 数据统计），交易环节留待后续扩展。核心功能四项：地图导览、省份清单、特产详情图集、点击量排行。</p>
+
+  <h2>四、页面规划</h2>
+  <p>整站共 6 个页面（详情页通过 <code>?id=</code> 参数复用，实际承载 27 个特产），结构如下：</p>
+
+  <div class="flow">
+    <div class="flow-row">
+      <div class="flow-box"><b>首页</b> 东三省地图</div>
+      <span class="flow-arrow">→ 点击省份</span>
+      <div class="flow-box"><b>省份页</b>（黑 / 吉 / 辽 各一页）</div>
+      <span class="flow-arrow">→ 点击特产</span>
+      <div class="flow-box"><b>详情页</b> 三图图集 + 风土吃法</div>
+    </div>
+    <div class="flow-row">
+      <span class="flow-arrow">首页 →</span>
+      <div class="flow-box"><b>点击排行页</b> 页面 / 单品点击量</div>
+    </div>
+  </div>
+
+  <table>
+    <tr><th>页面</th><th>文件</th><th>核心内容</th><th>统计对象</th></tr>
+    <tr><td>首页</td><td>index.html</td><td>主题首屏、可点击 SVG 地图、省份卡片、九件精选、内容标准</td><td>不计页点击，只累计全站访问</td></tr>
+    <tr><td>黑龙江特产页</td><td>heilongjiang.html</td><td>省份介绍、9 种特产的图文清单、锚点跳转</td><td>page:province-heilongjiang</td></tr>
+    <tr><td>吉林特产页</td><td>jilin.html</td><td>同上（长白山系与朝鲜族风味）</td><td>page:province-jilin</td></tr>
+    <tr><td>辽宁特产页</td><td>liaoning.html</td><td>同上（辽河平原与黄渤海鲜）</td><td>page:province-liaoning</td></tr>
+    <tr><td>特产详情页</td><td>detail.html?id=</td><td>三张图集、价格规格、产地标签、两段风土与吃法、同省推荐</td><td>item:&lt;特产id&gt;</td></tr>
+    <tr><td>点击量排行页</td><td>ranking.html</td><td>全站汇总、页面点击表、单品浏览量条形排行</td><td>不计页点击，只累计全站访问</td></tr>
+  </table>
+
+  <h3>4.1 首页视觉与交互要点</h3>
+  <ul>
+    <li><strong>主题色：</strong>墨黑（黑水）+ 雪白（白山）+ 松绿 + 稻金 + 中国红点缀，用宋体做大标题，强化“图志”气质。</li>
+    <li><strong>地图：</strong>省界取自公开的省级行政区划 GeoJSON，经投影与道格拉斯-普克算法简化后内嵌为 SVG 路径（约 500 个顶点，无外部请求、断网可显示），填充三省各自的主题色；悬停时描边变金色、右侧信息面板联动显示该省主题、简介与前三种代表特产；点击进入省份页。</li>
+    <li><strong>可访问性：</strong>地图热区支持 Tab 聚焦与回车键打开，均带有 <code>aria-label</code>。</li>
+    <li><strong>数据可视化：</strong>首屏底部数据条实时显示收录特产数、覆盖省份、详情浏览量、全站访问量。</li>
+  </ul>
+
+  <h2>五、技术方案（不接数据库）</h2>
+  <h3>5.1 技术选型</h3>
+  <ul>
+    <li>结构：HTML5 语义化标签；样式：单文件 CSS（自定义属性 + Grid/Flex + 媒体查询），无第三方框架；交互：原生 JavaScript（ES5 写法，兼容性好）。</li>
+    <li>内容数据集中在 <code>assets/js/data.js</code>，页面由脚本按数据渲染，新增/修改特产只需改一个文件。</li>
+    <li>不依赖任何网络资源与字体 CDN，断网也能完整打开——这对答辩现场演示很关键。</li>
+  </ul>
+
+  <h3>5.2 目录结构</h3>
+<pre><code>baiheishanhe/
+├── index.html            首页（地图）
+├── heilongjiang.html     黑龙江特产页
+├── jilin.html            吉林特产页
+├── liaoning.html         辽宁特产页
+├── detail.html           特产详情页（?id=wuchang）
+├── ranking.html          点击量排行
+├── design.html           本策划说明
+└── assets/
+    ├── css/style.css     全站样式
+    ├── js/data.js        特产与页面数据
+    ├── js/app.js         渲染与点击量统计
+    └── img/&lt;id&gt;-1~3.jpg  每个特产 3 张图（整份 / 细节 / 近景）</code></pre>
+
+  <h3>5.3 点击量统计原理</h3>
+  <p>每个页面加载时调用一次 <code>trackPage()</code>，详情页额外调用 <code>trackItem()</code>。计数以 JSON 形式写入浏览器 <code>localStorage</code>，排行榜页读取后按数值降序渲染条形图。核心代码如下：</p>
+<pre><code>function track(key, label, type) {
+  var c = counters();                       // 读出全部计数
+  if (!c[key]) c[key] = { label: label, type: type, n: 0 };
+  c[key].label = label;
+  c[key].type = type;
+  c[key].n += 1;                            // 每打开一次 +1
+  localStorage.setItem('bhs_v2_counters', JSON.stringify(c));
+  return c[key].n;
+}
+
+// 页面级：track('page:province-heilongjiang', '黑龙江特产页', 'page')；首页只计 'site-total'
+// 单品级：track('item:wuchang', '黑龙江 · 五常大米', 'item')</code></pre>
+  <div class="callout">
+    为什么不接数据库：课程要求两周内完成“建设 + 运营 + 报告”，静态站点省去了服务器、域名、备案与接口联调的成本，把时间留给内容与视觉；同时 localStorage 足以支撑“点击量排行”这类运营数据演示。若后续要上线，可将 <code>track()</code> 换成一次 <code>fetch('/api/hit')</code> 请求，其余代码不动。
+  </div>
+
+  <h2>六、内容与素材规范</h2>
+  <h3>6.1 三省特产清单（每省 9 种，共 27 种）</h3>
+  <p>价格统一以<strong>区间</strong>呈现（如 ¥ 9.9 – 16.9 / 斤），因为同一产区的特产会因年份、等级、包装规格产生较大差价；单一报价容易误导，区间更接近真实市场。</p>
+  <table>
+    <tr><th>省份</th><th>特产</th></tr>
+    <tr><td>黑龙江</td><td>五常大米、哈尔滨红肠、秋林格瓦斯、大兴安岭野生蓝莓、东宁黑木耳、哈尔滨大列巴、伊春红松子、兴凯湖大白鱼、完达山椴树蜜</td></tr>
+    <tr><td>吉林</td><td>长白山人参、双阳梅花鹿茸、延边苹果梨、查干湖胖头鱼、舒兰大米、延边辣白菜、通化山葡萄酒、松花石砚、延边黄牛肉</td></tr>
+    <tr><td>辽宁</td><td>盘锦大米、盘锦河蟹、大连海参、沟帮子熏鸡、鞍山南果梨、大连大樱桃、朝阳小米、桓仁山参、东港草莓</td></tr>
+  </table>
+
+  <h3>6.2 图片规范</h3>
+  <ul>
+    <li>每个特产 3 张图：整份（4:3 全貌）、细节（局部特写）、近景（另一角度），命名 <code>&lt;id&gt;-1 / -2 / -3.jpg</code>。</li>
+    <li>现有图片为 AI 生成的实拍风格示意图，按三种取景自动裁切；正式运营时用实拍或授权图替换同名文件即可，页面代码不动。</li>
+    <li>建议单张宽度 1200px 以内、压缩到 200KB 以下，保证手机端加载速度。</li>
+  </ul>
+
+  <h2>七、运营与推广</h2>
+  <h3>7.1 盈利模式设想</h3>
+  <ul>
+    <li><strong>导购佣金：</strong>详情页挂电商平台联盟链接，按成交返佣，是最轻的起步方式。</li>
+    <li><strong>产地联营：</strong>与合作社/家庭农场合作，做“产地直发”礼盒，赚差价。</li>
+    <li><strong>内容变现：</strong>把“怎么挑东北特产”的选题做成图文/短视频，接品牌广告。</li>
+  </ul>
+  <h3>7.2 推广渠道</h3>
+  <ul>
+    <li><strong>站内 SEO：</strong>页面独立 title / description / keywords；正文围绕“产区 + 品种 + 吃法”的长尾词展开；图片补 alt。</li>
+    <li><strong>社交平台：</strong>小红书发九宫格图集、抖音发“一图看懂三省特产”短视频，简介挂站点链接。</li>
+    <li><strong>校园与社群：</strong>在同城群、校园群做“产地知识问答”，用地图页做落地页。</li>
+    <li><strong>节点运营：</strong>秋分新米节、九月河蟹季、冬季查干湖冬捕、春节年货礼盒四个专题。</li>
+  </ul>
+  <h3>7.3 运营指标</h3>
+  <p>用站内排行页 + 外部统计工具观察三个指标：页面点击量（哪个省更受关注）、单品浏览量（哪些品类是流量入口）、跳失情况（省份页到详情页的转化）。每周据此调整首页精选与省份页排序。</p>
+
+  <h2>八、问题分析与对策</h2>
+  <table>
+    <tr><th>问题</th><th>表现</th><th>对策</th></tr>
+    <tr><td>内容同质化</td><td>简介容易写成商品广告词</td><td>固定“产区 / 品种 / 吃法”三段式模板，每段必须含一个具体数字或工艺名词</td></tr>
+    <tr><td>图片质量不足</td><td>示意图缺少食欲感</td><td>先用 AI 实拍风格图占位并统一取景规范，上线前逐步替换为自有实拍或授权图，优先替换首页精选的 9 件</td></tr>
+    <tr><td>没有真实流量</td><td>点击量数据样本小</td><td>用校园社群冷启动；答辩时说明统计口径，并结合外部平台数据做对比分析</td></tr>
+    <tr><td>无交易闭环</td><td>只能看不能买</td><td>课程阶段明确定位为信息型站点；后续接联盟链接或小程序商城</td></tr>
+    <tr><td>数据不持久</td><td>清理浏览器即归零</td><td>统计存在浏览器本地，正式上线时改为服务端计数</td></tr>
+  </table>
+
+  <h2>九、如何运行与验收</h2>
+  <ol>
+    <li>直接双击 <code>index.html</code>，或在目录内执行 <code>python -m http.server 8080</code> 后访问 <code>http://localhost:8080</code>。</li>
+    <li>验收路径：首页 → 悬停地图看预览 → 点击黑龙江 → 点开“五常大米” → 返回排行页，确认点击量与浏览量已累加。</li>
+    <li>移动端：浏览器开发者工具切换到 375px 宽度，检查导航、地图、特产卡片是否单列排布。</li>
+  </ol>
+
+  <h2>十、报告与答辩材料清单</h2>
+  <ul>
+    <li>截图 1：首页首屏（主题标题 + 数据条）；截图 2：地图悬停某省时的信息面板。</li>
+    <li>截图 3：省份页清单；截图 4：详情页图集与规格表；截图 5：排行页条形图。</li>
+    <li>截图 6：手机端首页；截图 7：目录文件结构。</li>
+    <li>报告正文对应关系：市场分析 → 第二章；网站定位 → 第三章；网站建设 → 第四、五章；运营推广 → 第七章；问题对策 → 第八章。</li>
+  </ul>
+</main>
+
+</body>
+</html>

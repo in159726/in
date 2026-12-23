@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>点击量排行 · 白山黑水东北特产网</title>
+<meta name="description" content="本站各页面与各特产的点击量统计排行，数据保存在浏览器本地。">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header id="site-header"></header>
+
+<main>
+  <section class="section">
+    <div class="section-head rank-head">
+      <div>
+        <div class="section-kicker">DATA · 点击量统计</div>
+        <h2 class="section-title">谁被点开得最多</h2>
+        <p class="section-desc">数据来自浏览器 localStorage：每打开一次省份页或特产详情页，对应计数 +1。首页与本页只计入“全站累计访问”，不单独统计页面点击。</p>
+      </div>
+      <div class="rank-actions">
+        <a class="btn btn-line" href="index.html">回到地图</a>
+      </div>
+    </div>
+
+    <div class="stats-row" id="rank-summary"></div>
+
+    <div class="rank-note">
+      说明：本站为纯前端站点，没有数据库与后端接口。点击量通过 <code>localStorage</code> 存在本机浏览器里，
+      换电脑或清理浏览器数据会归零，适合课程演示与运营数据分析的入门练习。
+    </div>
+
+    <h3 class="section-title" style="font-size:20px;margin:44px 0 16px">页面点击量</h3>
+    <table class="table">
+      <thead>
+        <tr><th>页面</th><th>文件</th><th class="num">点击量</th></tr>
+      </thead>
+      <tbody id="rank-pages"></tbody>
+    </table>
+
+    <h3 class="section-title" style="font-size:20px;margin:44px 0 16px">特产详情浏览量</h3>
+    <table class="table">
+      <thead>
+        <tr><th>名次</th><th>特产</th><th>占比</th><th class="num">浏览</th></tr>
+      </thead>
+      <tbody id="rank-items"></tbody>
+    </table>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script>BHS.initRanking();</script>
+</body>
+</html>
